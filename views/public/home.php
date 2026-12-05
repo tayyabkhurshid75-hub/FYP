@@ -1,0 +1,5 @@
+<?php
+declare(strict_types=1);
+function render_public_home(array $u=null): void {
+render_header('Home');?><section class="hero"><div class="small muted">POSTGRADUATE ACADEMIC OPERATIONS</div><h1>One lifecycle. One academic record.</h1><p>Manage M.Phil. and Ph.D. applications, proposals, milestones, ethics, thesis examination, viva, corrections and completion through a unified department portal.</p><div class="actions"><a class="btn" href="<?=BASE_PATH?>/apply">Start an application</a><a class="btn secondary" href="<?=BASE_PATH?>/login">Sign in</a></div></section><div class="grid cards"><div class="card"><h2>Applications</h2><p>Public intake, proposal versions, supervisor consent and HOD admission decisions.</p></div><div class="card"><h2>Research</h2><p>Fixed milestones, progress versions, ethics workflow and thesis readiness.</p></div><div class="card"><h2>Examination</h2><p>Exact thesis-version examiner assignments, reports, viva, corrections and completion.</p></div></div><?php render_footer();
+}

@@ -1,0 +1,23 @@
+# User-uploaded files (keep folder via .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+# Local environment / config overrides
+.env
+.env.*
+config/config.local.php
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / editor folders
+.vscode/
+.idea/
+*.sublime-workspace

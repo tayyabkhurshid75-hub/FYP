@@ -1,0 +1,12 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+RewriteBase /postgraduate-system/
+
+# Serve real files (CSS, JS, images, uploads, etc.) normally.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# All application routes, including /dashboard/admin/academic,
+# must be handled by the PHP front controller.
+RewriteRule ^ index.php [QSA,L]

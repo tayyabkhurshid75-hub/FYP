@@ -10,7 +10,8 @@ function render_admin_applications_view(array $u): void
 
     if (!$a) {
         http_response_code(404);
-        echo 'Not found';
+        render_header('Application not found');
+        echo '<div class="card"><h1>Not found</h1><p>Application not found.</p></div>';
         render_footer();
         return;
     }

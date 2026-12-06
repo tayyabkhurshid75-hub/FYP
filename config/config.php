@@ -2,7 +2,13 @@
 declare(strict_types=1);
 const APP_NAME = 'PGLMS';
 const APP_VERSION = '1.0.0';
-const BASE_PATH = '/postgraduate-system';
+
+if (PHP_SAPI !== 'cli' && !empty($_SERVER['SCRIPT_NAME'])) {
+    $detectedBase = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+    define('BASE_PATH', $detectedBase === '.' ? '' : $detectedBase);
+} else {
+    define('BASE_PATH', '/postgraduate-system');
+}
 const DB_HOST = '127.0.0.1';
 const DB_NAME = 'pglms_full';
 const DB_USER = 'root';

@@ -44,8 +44,8 @@ function render_admin_assignments(array $u): void
 
     echo '<div class="form-grid">';
 
-    echo '<label>';
-    echo '<span>Student</span>';
+    echo '<div class="field">';
+    echo '<label>Student</label>';
     echo '<select name="studentId" required>';
     echo '<option value="">Select student</option>';
 
@@ -60,10 +60,10 @@ function render_admin_assignments(array $u): void
     }
 
     echo '</select>';
-    echo '</label>';
+    echo '</div>';
 
-    echo '<label>';
-    echo '<span>Supervisor</span>';
+    echo '<div class="field">';
+    echo '<label>Supervisor</label>';
     echo '<select name="supervisorId" required>';
     echo '<option value="">Select supervisor</option>';
 
@@ -74,16 +74,20 @@ function render_admin_assignments(array $u): void
     }
 
     echo '</select>';
-    echo '</label>';
+    echo '</div>';
 
     echo '</div>';
 
-    echo '<label style="display:block;margin-top:12px;">';
+    echo '<div class="field">';
+    echo '<label class="checkbox-label">';
     echo '<input type="checkbox" name="isPrimary" value="1" checked>';
     echo ' Primary supervisor';
     echo '</label>';
+    echo '</div>';
 
-    echo '<button type="submit" style="margin-top:12px;">Assign supervisor</button>';
+    echo '<div class="actions">';
+    echo '<button class="btn" type="submit">Assign supervisor</button>';
+    echo '</div>';
 
     echo '</form>';
     echo '</div>';

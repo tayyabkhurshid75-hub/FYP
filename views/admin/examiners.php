@@ -83,6 +83,9 @@ function render_admin_examiners(array $u): void
 
         echo '<input type="hidden" name="action" value="assign_examiner">';
 
+        echo '<div class="form-grid">';
+
+        echo '<div class="field">';
         echo '<label>Thesis</label>';
         echo '<select name="thesisId" required>';
 
@@ -100,6 +103,7 @@ function render_admin_examiners(array $u): void
         }
 
         echo '</select>';
+        echo '</div>';
 
         /*
          * The backend requires thesisVersionId.
@@ -107,6 +111,7 @@ function render_admin_examiners(array $u): void
          * the simplest safe approach is to provide the current
          * version choices together with the thesis.
          */
+        echo '<div class="field">';
         echo '<label>Current Thesis Version</label>';
         echo '<select name="thesisVersionId" required>';
 
@@ -123,7 +128,9 @@ function render_admin_examiners(array $u): void
         }
 
         echo '</select>';
+        echo '</div>';
 
+        echo '<div class="field">';
         echo '<label>Examiner</label>';
         echo '<select name="examinerId" required>';
 
@@ -136,8 +143,13 @@ function render_admin_examiners(array $u): void
         }
 
         echo '</select>';
+        echo '</div>';
 
+        echo '</div>';
+
+        echo '<div class="actions">';
         echo '<button class="btn" type="submit">Propose Examiner</button>';
+        echo '</div>';
 
         echo '</form>';
     }

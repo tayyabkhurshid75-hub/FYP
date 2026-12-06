@@ -84,7 +84,7 @@ function render_header(string $title = ''): void
         <title>
             <?= e($title ? ($title . ' · ') : '') ?>PGLMS
         </title>
-        <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/app.css">
+        <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/app.css?v=<?= @filemtime(__DIR__ . '/../assets/css/app.css') ?: 1 ?>">
     </head>
     <body>
     <header class="top">
@@ -107,6 +107,9 @@ function render_header(string $title = ''): void
                     <button class="link-btn">Sign out</button>
                 </form>
             <?php else: ?>
+                <a href="<?= BASE_PATH ?>/apply">
+                    Apply
+                </a>
                 <a class="btn" href="<?= BASE_PATH ?>/login">
                     Sign in
                 </a>
@@ -122,10 +125,15 @@ function render_header(string $title = ''): void
                     <small><?= e($u['email']) ?></small>
                 </div>
 
-                <?php foreach (nav_items($u['role']) as $n): ?>
+                <?php
+                $currentRoute = base_route();
+                foreach (nav_items($u['role']) as $n):
+                    $isActive = $currentRoute === $n[0]
+                        || ($n[0] !== role_home($u['role']) && str_starts_with($currentRoute, $n[0] . '/'));
+                ?>
                     <a
                         href="<?= BASE_PATH . $n[0] ?>"
-                        class="nav-link"
+                        class="nav-link<?= $isActive ? ' active' : '' ?>"<?= $isActive ? ' aria-current="page"' : '' ?>
                     >
                         <?= e($n[1]) ?>
                     </a>
@@ -171,7 +179,7 @@ function render_footer(): void
         Postgraduate Lifecycle Management System · M.Phil. & Ph.D.
     </footer>
 
-    <script src="<?= BASE_PATH ?>/assets/js/app.js"></script>
+    <script src="<?= BASE_PATH ?>/assets/js/app.js?v=<?= @filemtime(__DIR__ . '/../assets/js/app.js') ?: 1 ?>"></script>
     </body>
     </html>
     <?php
